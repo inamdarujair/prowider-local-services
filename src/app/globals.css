@@ -1,26 +1,72 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-main: #F7FAF8;
+  --bg-white: #FFFFFF;
+  --bg-sage: #DCEFE7;
+  --bg-light-sage: #EEF6F2;
+  --primary: #075C46;
+  --primary-deep: #064B3B;
+  --text-primary: #17231F;
+  --text-secondary: #66736D;
+  --border-subtle: #DCE6E0;
+  --status-success: #239B65;
+  --status-warning: #E6A23C;
+  --status-error: #D9534F;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-background: var(--bg-main);
+  --color-foreground: var(--text-primary);
+  --color-primary: var(--primary);
+  --color-primary-deep: var(--primary-deep);
+  --color-sage: var(--bg-sage);
+  --color-light-sage: var(--bg-light-sage);
+  --color-border-subtle: var(--border-subtle);
+  --color-secondary-text: var(--text-secondary);
+  --font-sans: var(--font-geist-sans), "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Clean, restrained operational surfaces */
+.glass-surface {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 1px 3px rgba(23, 35, 31, 0.04);
+}
+
+.glass-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 1px 3px rgba(23, 35, 31, 0.04);
+}
+
+.glass-sidebar {
+  background: #EEF6F2;
+  border-right: 1px solid var(--border-subtle);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #DCE6E0;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #075C46;
 }
